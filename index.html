@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Yoga Wardana | Portfolio</title>
+    <meta name="description" content="Portfolio profesional Yoga Wardana - IT Student & Web Developer spesialisasi PHP, JavaScript, MySQL, dan AI Enthusiast.">
+    <meta name="keywords" content="Yoga Wardana, Web Developer, Portfolio IT, Programmer Tangerang, Abitea Apparel">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Yoga Wardana | Professional Portfolio">
+    <meta property="og:description" content="Final-year IT Student & Web Developer. Fokus pada solusi web berbasis PHP, MySQL, dan integrasi AI.">
+    <meta property="og:image" content="sc/yoga.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+        /* --- CSS Reset & Variables --- */
+        :root {
+            --bg-color: #0b1120;
+            --surface-color: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #0ea5e9;
+            --accent-hover: #0284c7;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            list-style: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* --- Reusable Classes --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .heading {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-primary);
+        }
+        
+        .heading span {
+            color: var(--accent-color);
+            text-shadow: 0 0 15px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent-color);
+            color: #fff;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.5);
+        }
+
+        /* --- Header & Navbar --- */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: transparent;
+            transition: var(--transition);
+        }
+
+        header.sticky {
+            background: rgba(11, 17, 32, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        header.sticky .nav {
+            padding: 1rem 2rem;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.8rem 2rem;
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent-color);
+        }
+
+        .nav-socials {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-left: 1rem;
+            border-left: 1px solid rgba(255, 255, 255, 0.15);
+            padding-left: 1.5rem;
+        }
+
+        .nav-socials a {
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-socials a:hover {
+            color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        #menu-icon {
+            font-size: 2rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: none;
+            transition: var(--transition);
+        }
+
+        /* --- Hero Section --- */
+        .home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .home-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .home-text h3 {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .home-text h2 {
+            font-size: 3.8rem;
+            margin: 0.5rem 0 1.5rem 0;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        .home-text h2 span {
+            color: var(--accent-color);
+        }
+
+        .home-text p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        /* --- MODIFIKASI PREMIUM: Efek Foto Menyatu & Bercahaya --- */
+        .home-img {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Memberikan efek aura lingkaran cahaya di belakang pundak */
+        .home-img::before {
+            content: '';
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.25) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+
+        .home-img img {
+            width: 100%;
+            max-width: 360px;
+            border: none;         /* Menghapus bingkai kotak */
+            border-radius: 0;     /* Menghapus lengkungan kotak */
+            box-shadow: none;     /* Menghapus bayangan berbentuk persegi */
+            
+            /* Menggunakan drop-shadow agar bayangan mengikuti lekuk potongan tubuh asli */
+            filter: drop-shadow(0 10px 20px rgba(14, 165, 233, 0.15));
+            transition: var(--transition);
+        }
+        
+        .home-img img:hover {
+            transform: translateY(-8px); /* Efek melayang halus saat di-hover */
+            filter: drop-shadow(0 15px 30px rgba(14, 165, 233, 0.35));
+        }
+
+        /* --- About Section --- */
+        .about {
+            padding: 100px 0;
+            background: #0f172a;
+        }
+
+        .about-card {
+            background: var(--surface-color);
+            padding: 3.5rem 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .about-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            color: #fff;
+        }
+
+        .about-card p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 850px;
+            margin: 0 auto 2.5rem auto;
+            line-height: 1.8;
+        }
+
+        /* --- Expertise Section --- */
+        .services {
+            padding: 100px 0;
+        }
+
+        .services-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .services-box {
+            background: var(--surface-color);
+            padding: 2.5rem;
+            border-radius: 15px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+            transform: translateX(-100%);
+            transition: 0.5s;
+        }
+
+        .services-box:hover::before {
+            transform: translateX(100%);
+        }
+
+        .services-box:hover {
+            transform: translateY(-8px);
+            border-color: rgba(14, 165, 233, 0.4);
+            box-shadow: 0 15px 35px rgba(14, 165, 233, 0.1);
+        }
+
+        .services-box i {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .services-box h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .services-box p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* --- Portfolio Section --- */
+        .portfolio {
+            padding: 100px 0;
+            background: #0f172a;
+        }
+
+        .portfolio-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .portfolio-box {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--surface-color);
+            aspect-ratio: 16/10;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .portfolio-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(11, 17, 32, 0.98) 40%, rgba(11, 17, 32, 0.7));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: bottom 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .portfolio-box:hover img {
+            transform: scale(1.08);
+        }
+
+        .portfolio-box:hover .portfolio-overlay {
+            bottom: 0;
+        }
+
+        .portfolio-overlay h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.3rem;
+            color: #fff;
+        }
+
+        .portfolio-overlay p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.8rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 0.4rem;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tech-tags span {
+            background: rgba(14, 165, 233, 0.15);
+            color: var(--accent-color);
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 600;
+            border: 1px solid rgba(14, 165, 233, 0.2);
+        }
+
+        .portfolio-overlay a {
+            width: 42px;
+            height: 42px;
+            background: #fff;
+            color: var(--bg-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            transition: var(--transition);
+        }
+
+        .portfolio-overlay a:hover {
+            background: var(--accent-color);
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        /* --- Footer Section --- */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem 3rem 2rem;
+            background: var(--bg-color);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Mobile Design --- */
+        @media (max-width: 992px) {
+            .home-content {
+                gap: 2rem;
+            }
+            .home-text h2 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #menu-icon {
+                display: block;
+            }
+
+            .navbar {
+                position: absolute;
+                top: 100%;
+                right: -100%;
+                width: 260px;
+                height: auto;
+                max-height: 85vh;
+                background: rgba(30, 41, 59, 0.95);
+                backdrop-filter: blur(15px);
+                border-radius: 12px;
+                box-shadow: -10px 10px 30px rgba(0,0,0,0.4);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                gap: 1.5rem;
+                transition: 0.4s ease-in-out;
+            }
+
+            .navbar.active {
+                right: 2rem;
+            }
+
+            .nav-socials {
+                border-left: none;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                padding-left: 0;
+                padding-top: 1.5rem;
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .home-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                margin-top: 3rem;
+            }
+            
+            .home-img {
+                order: -1;
+            }
+
+            .home-text h2 {
+                font-size: 2.6rem;
+            }
+            
+            .heading {
+                font-size: 2rem;
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <nav class="nav container">
+            <a href="#" class="logo">Yoga<span>Wardana</span></a>
+            
+            <i class='bx bx-menu' id="menu-icon"></i>
+
+            <ul class="navbar">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#services" class="nav-link">Expertise</a></li>
+                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                
+                <li class="nav-socials">
+                    <a href="https://wa.me/6281216532315" target="_blank" title="WhatsApp"><i class='bx bxl-whatsapp'></i></a>
+                    <a href="https://github.com/yowgaw" target="_blank" title="GitHub"><i class='bx bxl-github'></i></a>
+                    <a href="https://www.instagram.com/yowgaw" target="_blank" title="Instagram"><i class='bx bxl-instagram'></i></a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="home container" id="home">
+        <div class="home-content">
+            <div class="home-text reveal active">
+                <h3>Hello, I'm</h3>
+                <h2>Yoga <span>Wardana</span></h2>
+                <p>
+                    A final-year Information Technology student and highly motivated Web Developer. Passionate about building robust digital solutions, database management, and exploring AI-driven innovations.
+                </p>
+                <a href="#portfolio" class="btn">View My Work</a>
+            </div>
+            <div class="home-img reveal active">
+                <img src="sc/yoga.png" alt="Yoga Wardana">
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="heading reveal">About <span>Me</span></h2>
+            <div class="about-card reveal">
+                <h3>Programmer & Web Developer</h3>
+                <p>
+                    I am a dedicated IT student currently finishing my thesis. With a strong foundation in back-end logic and front-end design, I focus on creating seamless user experiences and efficient data processing systems. I am always eager to learn modern tech stacks and tackle new challenges in software development.
+                </p>
+                <a href="sc/cv_yoga_wardana.pdf" class="btn" download>
+                    <i class='bx bx-download' style="font-size: 1.1rem; margin-right: 6px; vertical-align: middle;"></i> Download CV
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services container" id="services">
+        <h2 class="heading reveal">My <span>Expertise</span></h2>
+        <div class="services-content reveal">
+            <div class="services-box">
+                <i class='bx bx-code-alt'></i>
+                <h3>Web Development</h3>
+                <p>Proficient in building dynamic web applications using PHP, JavaScript, and MySQL. Experienced in developing e-commerce platforms, inventory systems, and integrating API workflows.</p>
+            </div>
+            <div class="services-box">
+                <i class='bx bxl-python'></i>
+                <h3>Data & AI Enthusiast</h3>
+                <p>Skilled in Python programming, LLM concepts, and Prompt Engineering (ChatGPT/Claude). Experienced in data processing and utilizing AI tools to automate workflows and optimize code.</p>
+            </div>
+            <div class="services-box">
+                <i class='bx bx-layer'></i>
+                <h3>UI/UX & Design</h3>
+                <p>Strong capability in designing user interfaces using Figma and creating visual assets using Photoshop. Focused on delivering interactive and user-friendly layouts.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <h2 class="heading reveal">Featured <span>Projects</span></h2>
+            <div class="portfolio-content reveal">
+                
+                <div class="portfolio-box">
+                    <img src="sc/abitea.png" alt="Abitea Apparel System">
+                    <div class="portfolio-overlay">
+                        <h3>Abitea Apparel Platform</h3>
+                        <p>E-Commerce & Inventory System</p>
+                        <div class="tech-tags">
+                            <span>PHP</span>
+                            <span>MySQL</span>
+                            <span>JavaScript</span>
+                        </div>
+                        <a href="#"><i class='bx bx-link-alt'></i></a>
+                    </div>
+                </div>
+
+                <div class="portfolio-box">
+                    <img src="sc/githubprofile.png" alt="GitHub Profile">
+                    <div class="portfolio-overlay">
+                        <h3>Open Source Code</h3>
+                        <p>GitHub Repository Archive</p>
+                        <div class="tech-tags">
+                            <span>Git</span>
+                            <span>HTML/CSS</span>
+                            <span>Public Repos</span>
+                        </div>
+                        <a href="https://github.com/yowgaw" target="_blank"><i class='bx bxl-github'></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2 class="heading" style="font-size: 2rem; margin-bottom: 1.5rem;">Let's <span>Connect</span></h2>
+        <div class="social" style="display: flex; gap: 1.2rem; justify-content: center; margin-bottom: 1.5rem;">
+            <a href="mailto:s1yogaw@gmail.com" style="color: var(--accent-color); font-size: 2rem;" title="Email"><i class='bx bx-envelope'></i></a>
+            <a href="https://wa.me/6281216532315" target="_blank" style="color: var(--accent-color); font-size: 2rem;" title="WhatsApp"><i class='bx bxl-whatsapp' ></i></a>
+            <a href="https://www.instagram.com/yowgaw" target="_blank" style="color: var(--accent-color); font-size: 2rem;" title="Instagram"><i class='bx bxl-instagram'></i></a>
+            <a href="https://github.com/yowgaw" target="_blank" style="color: var(--accent-color); font-size: 2rem;" title="GitHub"><i class='bx bxl-github'></i></a>
+        </div>
+        <p>&copy; 2026 Yoga Wardana. Built with clean code.</p>
+    </footer>
+
+    <script>
+        // 1. Fungsi Swap Menu Icon Mobile
+        const menuIcon = document.querySelector('#menu-icon');
+        const navbar = document.querySelector('.navbar');
+
+        menuIcon.addEventListener('click', () => {
+            if(menuIcon.classList.contains('bx-menu')) {
+                menuIcon.classList.replace('bx-menu', 'bx-x');
+            } else {
+                menuIcon.classList.replace('bx-x', 'bx-menu');
+            }
+            navbar.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuIcon.classList.replace('bx-x', 'bx-menu');
+                navbar.classList.remove('active');
+            });
+        });
+
+        // 2. Perbaikan Fitur Scrollspy (Deteksi Posisi Menu Aktif + Fix Bottom Screen)
+        const sections = document.querySelectorAll('section, footer');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = 'home';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.scrollY >= (sectionTop - 160)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            // FIX: Jika scroll mentok ke bawah layar, paksa aktifkan menu contact
+            if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 20) {
+                current = 'contact';
+            }
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // 3. Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 80;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("load", reveal);
+
+        // 4. Efek Sticky Navbar
+        window.addEventListener("scroll", function() {
+            var header = document.querySelector("header");
+            header.classList.toggle("sticky", window.scrollY > 50);
+        });
+    </script>
+</body>
+</html>
