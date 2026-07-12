@@ -6,6 +6,7 @@
     <script>if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }</script>
     
     <title>Yoga Wardana | Profile</title>
+    
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2225%22 fill=%22%23101218%22/><text x=%2250%%22 y=%2268%%22 font-size=%2260%22 font-family=%22sans-serif%22 font-weight=%22900%22 fill=%22%2300ffcc%22 text-anchor=%22middle%22>Y</text></svg>">
     
     <meta name="description" content="Yoga Wardana — System Logic Engineer. BNSP-certified program analyst combining F&B operational leadership with PHP/MySQL backend architecture and JS-driven interfaces.">
@@ -148,13 +149,14 @@
         .kbd-hint kbd { background: #222; padding: 2px 6px; border-radius: 4px; font-family: 'JetBrains Mono'; color: var(--accent-cyan); }
 
         /* =========================================
-           8. KINETIC MARQUEE 
+           8. KINETIC MARQUEE (PURE ICONS ACCENT)
            ========================================= */
-        .marquee { width: 100%; background: var(--accent-cyan); color: #000; padding: 15px 0; overflow: hidden; transform: rotate(-2deg) scale(1.05); z-index: 20; position: relative; margin: 5vh 0; box-shadow: 0 0 30px rgba(0,255,204,0.2); }
-        .marquee-track { display: flex; width: max-content; animation: scrollMarquee 25s linear infinite; will-change: transform; }
-        .marquee-text { display: flex; align-items: center; gap: 15px; font-family: 'Syncopate', sans-serif; font-size: 1.5rem; font-weight: 700; text-transform: uppercase; padding: 0 2rem; white-space: nowrap; }
-        .marquee-text i { font-size: 2rem; margin-right: 5px; } 
-        .mq-separator { margin: 0 10px; opacity: 0.4; font-family: 'JetBrains Mono'; font-weight: 300; }
+        .marquee { width: 100%; background: var(--accent-cyan); color: #000; padding: 18px 0; overflow: hidden; transform: rotate(-2deg) scale(1.05); z-index: 20; position: relative; margin: 5vh 0; box-shadow: 0 0 30px rgba(0,255,204,0.2); }
+        .marquee-track { display: flex; width: max-content; animation: scrollMarquee 16s linear infinite; will-change: transform; }
+        .marquee-text { display: flex; align-items: center; gap: 45px; padding: 0 22px; white-space: nowrap; }
+        .marquee-text i { font-size: 3.2rem; display: inline-block; vertical-align: middle; transition: transform 0.3s ease; } 
+        .marquee-text i:hover { transform: scale(1.15); }
+        .mq-separator { opacity: 0.35; font-family: 'JetBrains Mono', monospace; font-weight: 300; font-size: 2rem; }
         @keyframes scrollMarquee { 100% { transform: translateX(-50%); } }
 
         /* =========================================
@@ -198,20 +200,17 @@
         .photo-caption strong { display: block; font-family: 'Syncopate', sans-serif; font-size: 1rem; letter-spacing: 1px; }
         .photo-caption span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent-cyan); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
 
-        /* Fallback state when an image fails to load (broken path / wrong filename) */
+        /* Fallback state when an image fails to load */
         .img-fallback { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; width: 100%; height: 100%; background: repeating-linear-gradient(135deg, #0a0a0d, #0a0a0d 10px, #101014 10px, #101014 20px); color: var(--text-dim); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; text-align: center; padding: 1rem; }
         .img-fallback i { font-size: 2rem; color: var(--accent-magenta); }
-/* =========================================
+
+        /* =========================================
            10. STICKY SCROLL PROJECTS 
            ========================================= */
-        /* Ubah align-items jadi stretch agar tinggi penahan ruang sama dengan teks */
         .sticky-container { display: flex; gap: 5vw; position: relative; align-items: stretch; }
-        
-        /* Jadikan ini sebagai PENAHAN RUANG murni. Hapus height dan posisi sticky */
         .sticky-left { width: 45%; position: relative; z-index: 5; }
         .sticky-right { width: 55%; display: flex; flex-direction: column; z-index: 10; padding-bottom: 10vh; }
         
-        /* ... project-details lewati saja, biarkan sama ... */
         .project-details { 
             min-height: 100vh; 
             display: flex; flex-direction: column; justify-content: center; 
@@ -221,15 +220,12 @@
         .project-details h3 { font-family: 'Syncopate', sans-serif; font-size: clamp(1.75rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem; }
         .project-details p { font-size: 1.1rem; color: var(--text-dim); line-height: 1.8; margin-bottom: 2rem; }
 
-        /* Pindahkan aturan height (60vh) ke viewport gambarnya langsung */
         .img-viewport { 
             height: 60vh; 
             width: 100%; border-radius: 30px; overflow: hidden; 
             border: 1px solid var(--border-glow); position: relative; 
             background: linear-gradient(135deg, rgba(0,255,204,0.08), rgba(112,0,255,0.14)); transform: translateZ(0); 
         }
-        /* Static per-project thumbnail used only on mobile (see .sticky-left override
-           in the mobile media query) — always visible, no scroll-linked JS involved. */
         .mobile-project-thumb { display: none; }
         .project-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; opacity: 0; visibility: hidden; transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s; transform: scale(1.05); filter: grayscale(100%); z-index: 1; }
         .project-img.active { opacity: 1; visibility: visible; transform: scale(1); filter: grayscale(0%); z-index: 2; }
@@ -267,9 +263,9 @@
         .cert-content p { font-size: 0.8rem; color: #ddd; margin-top: 5px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
 
         /* =========================================
-           12. INTERACTIVE TERMINAL FOOTER
+           12. INTERACTIVE TERMINAL FOOTER (FIXED PADDING FOR FAB)
            ========================================= */
-        footer { padding: 10vh 5vw; background: #000; border-top: 1px solid #111; }
+        footer { padding: 10vh 5vw 120px 5vw; background: #000; border-top: 1px solid #111; }
         .terminal-ui { max-width: 800px; margin: 0 auto; background: rgba(10,10,12,0.95); border: 1px solid #333; border-radius: 12px; padding: 2rem; font-family: 'JetBrains Mono', monospace; box-shadow: 0 0 40px rgba(0,255,204,0.08); cursor: text; }
         .term-header { display: flex; gap: 8px; margin-bottom: 1.5rem; border-bottom: 1px solid #333; padding-bottom: 1rem; pointer-events: none; }
         .term-dot { width: 12px; height: 12px; border-radius: 50%; }
@@ -296,7 +292,7 @@
         #back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
         #back-to-top:hover { background: var(--accent-cyan); color: #000; box-shadow: 0 0 20px rgba(0,255,204,0.4); }
 
-        /* Respect users who've asked for reduced motion */
+        /* Reduced Motion Options */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
             html.scroll-smooth { scroll-behavior: auto; }
@@ -310,6 +306,11 @@
         @media (max-width: 992px) {
             .hero-title { font-size: clamp(2.5rem, 12vw, 5.5rem); }
             
+            .marquee { padding: 12px 0; }
+            .marquee-text { gap: 30px; }
+            .marquee-text i { font-size: 2.4rem; }
+            .mq-separator { font-size: 1.5rem; }
+
             .bento-grid { display: flex; flex-direction: column; gap: 20px; }
             .bento-item { min-height: 220px; }
             .bento-photo { aspect-ratio: 3 / 4; min-height: auto; }
@@ -319,7 +320,6 @@
             .sticky-left { display: none; }
             .sticky-right { width: 100%; padding-top: 0; gap: 40px; padding-bottom: 5vh; }
             .mobile-project-thumb { display: block; width: 100%; height: 200px; object-fit: cover; object-position: top center; border-radius: 16px; border: 1px solid var(--border-glow); margin-bottom: 1.25rem; filter: grayscale(20%); }
-            /* Reset min-height di mobile */
             .project-details { min-height: auto; opacity: 1; background: var(--bg-surface); padding: 20px; border-radius: 16px; border: 1px solid var(--border-glow); justify-content: flex-start; }
             
             .cert-grid { grid-template-columns: 1fr; }
@@ -334,15 +334,13 @@
             
             .cmd-trigger-btn { bottom: 20px; left: 20px; height: 44px; padding: 0 16px; gap: 8px; }
             .cmd-trigger-btn i { font-size: 1.2rem; }
-            .cmd-trigger-btn .cmd-label { font-size: 0.75rem; }
+            .cmd-trigger-btn .cmd-label { display: none; }
         }
 
-        /* Extra-narrow phones: keep the nav pill and terminal prompt from ever overflowing */
         @media (max-width: 420px) {
             .nav-pill { gap: 4px; padding: 8px 10px; }
             .mag-btn { padding: 6px 8px; }
             .mag-btn span { font-size: 0.65rem; }
-            .cmd-trigger-btn .cmd-label { display: none; }
             .cmd-trigger-btn { padding: 0 14px; }
             .terminal-ui { padding: 1.25rem 1rem; }
             .term-prompt { font-size: 0.8rem; }
@@ -404,18 +402,24 @@
     <div class="marquee" aria-hidden="true">
         <div class="marquee-track">
             <div class="marquee-text">
-                <i class='bx bxl-php'></i> PHP BACKEND <span class="mq-separator">///</span> 
-                <i class='bx bxl-data'></i> MYSQL DATA MAPPING <span class="mq-separator">///</span> 
-                <i class='bx bxl-javascript'></i> JS DOM MANIPULATION <span class="mq-separator">///</span> 
-                <i class='bx bxl-figma'></i> UI/UX FIGMA <span class="mq-separator">///</span> 
-                <i class='bx bx-check-shield'></i> BNSP CERTIFIED <span class="mq-separator">///</span> 
+                <i class='bx bxl-javascript'></i> <span class="mq-separator">///</span>
+                <i class='bx bxl-figma'></i> <span class="mq-separator">///</span>
+                <i class='bx bxl-php'></i> <span class="mq-separator">///</span>
+                <i class='bx bxl-data'></i> <span class="mq-separator">///</span>
+                <i class='bx bxl-javascript'></i> <span class="mq-separator">///</span>
+                <i class='bx bxl-figma'></i> <span class="mq-separator">///</span>
+                <i class='bx bxl-php'></i> <span class="mq-separator">///</span>
+                <i class='bx bxl-data'></i> <span class="mq-separator">///</span>
             </div>
             <div class="marquee-text">
-                <i class='bx bxl-php'></i> PHP<span class="mq-separator">///</span> 
-                <i class='bx bxl-data'></i> MYSQL<span class="mq-separator">///</span> 
-                <i class='bx bxl-javascript'></i> JavaScript <span class="mq-separator">///</span> 
-                <i class='bx bxl-figma'></i> UI/UX<span class="mq-separator">///</span> 
-                <i class='bx bx-check-shield'></i> BNSP CERTIFIED <span class="mq-separator">///</span> 
+                <i class='bx bxl-javascript'></i> <span class="mq-separator">///</span>
+                <i class='bx bxl-figma'></i> <span class="mq-separator">///</span>
+                <i class='bx bxl-php'></i> <span class="mq-separator">///</span>
+                <i class='bx bxl-data'></i> <span class="mq-separator">///</span>
+                <i class='bx bxl-javascript'></i> <span class="mq-separator">///</span>
+                <i class='bx bxl-figma'></i> <span class="mq-separator">///</span>
+                <i class='bx bxl-php'></i> <span class="mq-separator">///</span>
+                <i class='bx bxl-data'></i> <span class="mq-separator">///</span>
             </div>
         </div>
     </div>
@@ -543,7 +547,7 @@
                 <input type="text" class="term-input" id="term-in" autocomplete="off" spellcheck="false" aria-label="Terminal command input">
             </form>
         </div>
-        <p style="text-align: center; font-size: 0.8rem; color: #333; margin-top: 5vh;">&copy; 2026 YOGA WARDANA. NO LIBRARIES USED.</p>
+        <p style="text-align: center; font-size: 0.8rem; color: #333; margin-top: 5vh; padding-bottom: 20px;">&copy; 2026 YOGA WARDANA. NO LIBRARIES USED.</p>
     </footer>
 
     <a id="cv-download-trigger" href="sc/cv_yoga.pdf" download="cv_yoga.pdf" target="_blank" rel="noopener noreferrer" hidden tabindex="-1"></a>
@@ -566,12 +570,6 @@
             const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
             const isWideViewport = window.innerWidth > 992;
 
-            /* =========================================
-               SINGLE SOURCE OF TRUTH FOR ALL OUTBOUND LINKS
-               Used by the command palette AND the terminal, so the
-               URLs only ever live in one place and every "open" action
-               behaves identically.
-               ========================================= */
             const LINKS = {
                 email: 'https://mail.google.com/mail/?view=cm&fs=1&to=s1yogaw@gmail.com',
                 whatsapp: 'https://wa.me/6285155232145',
@@ -579,26 +577,19 @@
                 cv: 'sc/cv_yoga.pdf'
             };
 
-            // Opens any external webpage in a new tab safely.
             function openLink(url) {
                 window.open(url, '_blank', 'noopener,noreferrer');
             }
 
-            // Triggers the CV file download (the hidden <a download> anchor already
-            // carries target="_blank" + rel="noopener noreferrer" in the markup).
             function downloadCV() {
                 const trigger = document.getElementById('cv-download-trigger');
                 if (trigger) trigger.click();
             }
 
-            // Shared broken-image handler: swaps a failed <img> for an inline
-            // fallback panel instead of leaving nothing on screen. Preserves the
-            // original id + classes so anything that targets the image by id
-            // (like the scroll-linked project viewer) keeps working afterwards.
             window.handleImgError = function(imgEl, message) {
                 if (!imgEl || imgEl.dataset.fallbackApplied) return;
                 imgEl.dataset.fallbackApplied = 'true';
-                console.warn(`[image] Failed to load: ${imgEl.getAttribute('src')} — check the exact filename/case in the sc/ folder.`);
+                console.warn(`[image] Failed to load: ${imgEl.getAttribute('src')}`);
                 const fallback = document.createElement('div');
                 fallback.className = `${imgEl.className} img-fallback`.trim();
                 if (imgEl.id) fallback.id = imgEl.id;
@@ -730,9 +721,12 @@
                     div.setAttribute('role', 'option');
                     div.innerHTML = `<i class='bx ${cmd.icon}'></i> <span>${cmd.title}</span> <span class="cmd-shortcut">${cmd.shortcut}</span>`;
                     
+                    // FIXED: Cukup ubah class dinamis 'selected' saat hover tanpa merusak/menghancurkan DOM
                     div.addEventListener('mouseenter', () => {
                         selectedCmdIndex = index;
-                        renderCommands(filter);
+                        cmdResults.querySelectorAll('.cmd-item').forEach((item, idx) => {
+                            item.classList.toggle('selected', idx === selectedCmdIndex);
+                        });
                     });
                     
                     div.addEventListener('click', () => {
@@ -743,7 +737,6 @@
                     cmdResults.appendChild(div);
                 });
 
-                /* Fungsi ini akan memaksa CMD Box melakukan scroll ketika tombol bawah ditekan */
                 const activeItem = cmdResults.querySelector('.cmd-item.selected');
                 if (activeItem) {
                     activeItem.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -782,16 +775,32 @@
                 renderCommands(e.target.value);
             });
 
+            // FIXED: Tombol panah atas/bawah sekarang menggunakan manipulasi kelas, bukan merender ulang seluruh komponen
             cmdInput.addEventListener('keydown', (e) => {
                 const currentItems = cmdResults.querySelectorAll('.cmd-item');
+                if (currentItems.length === 0) return;
+
                 if(e.key === 'ArrowDown') {
                     e.preventDefault();
                     selectedCmdIndex = (selectedCmdIndex + 1) % currentItems.length;
-                    renderCommands(cmdInput.value);
+                    
+                    currentItems.forEach((item, idx) => {
+                        item.classList.toggle('selected', idx === selectedCmdIndex);
+                    });
+                    
+                    const activeItem = currentItems[selectedCmdIndex];
+                    if (activeItem) activeItem.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                    
                 } else if(e.key === 'ArrowUp') {
                     e.preventDefault();
                     selectedCmdIndex = (selectedCmdIndex - 1 + currentItems.length) % currentItems.length;
-                    renderCommands(cmdInput.value);
+                    
+                    currentItems.forEach((item, idx) => {
+                        item.classList.toggle('selected', idx === selectedCmdIndex);
+                    });
+                    
+                    const activeItem = currentItems[selectedCmdIndex];
+                    if (activeItem) activeItem.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
                 }
             });
 
@@ -941,11 +950,6 @@
             }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
             document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-            /* FIX: Query the live project-image set fresh on every intersection
-               callback (instead of a NodeList captured once at page load). This
-               way, if an image gets swapped out by handleImgError() above, the
-               replacement (which keeps the same id + classes) is still found
-               and toggled correctly — nothing gets "stuck" invisible. */
             const stickyObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -961,14 +965,13 @@
             }, { threshold: 0.4 }); 
             document.querySelectorAll('.scroll-trigger').forEach(el => stickyObserver.observe(el));
 
-    
             function initStickyProjectViewport() {
                 const container = document.querySelector('.sticky-container');
-                const spacer = document.querySelector('.sticky-left'); // Sang Penahan Ruang
-                const box = document.querySelector('.img-viewport');   // Elemen yang digeser JS
+                const spacer = document.querySelector('.sticky-left'); 
+                const box = document.querySelector('.img-viewport');   
                 if (!container || !spacer || !box) return;
 
-                const desiredTopRatio = 0.2; // top: 20vh
+                const desiredTopRatio = 0.2; 
                 let pinnedWidth = 0;
                 let ticking = false;
 
@@ -980,14 +983,12 @@
                 }
 
                 function measureWidth() {
-                    // Lebar gambar akan selalu sama dengan lebar penahan ruangnya
                     pinnedWidth = spacer.getBoundingClientRect().width;
                 }
 
                 function update() {
                     ticking = false;
 
-                    // Di mode HP, bersihkan semua gaya JS karena kita pakai fallback CSS
                     if (window.innerWidth <= 992) {
                         clearInlinePosition();
                         return;
@@ -999,23 +1000,20 @@
                     const boxHeight = box.offsetHeight;
 
                     if (containerRect.top > desiredTop) {
-                        // 1. Belum di-scroll sampai ke kotak -> Diam di paling atas spacer
                         box.style.position = 'absolute';
                         box.style.top = '0px';
                         box.style.left = '0px';
                         box.style.width = '100%';
                     } else if (containerRect.bottom - boxHeight < desiredTop) {
-                        // 3. Sudah lewat batas akhir -> Nyangkut di dasar spacer
                         box.style.position = 'absolute';
                         box.style.top = `${spacer.offsetHeight - boxHeight}px`;
                         box.style.left = '0px';
                         box.style.width = '100%';
                     } else {
-                        // 2. Sedang aktif di-scroll -> Mengambang (Fixed) di layar
                         if (!pinnedWidth) measureWidth();
                         box.style.position = 'fixed';
                         box.style.top = `${desiredTop}px`;
-                        box.style.left = `${spacerRect.left}px`; // Nempel dengan koordinat kiri spacer
+                        box.style.left = `${spacerRect.left}px`; 
                         box.style.width = `${pinnedWidth}px`;
                     }
                 }
